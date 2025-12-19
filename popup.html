@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        width: 300px;
+        padding: 15px;
+        font-family: sans-serif;
+      }
+      .input-group {
+        margin-bottom: 10px;
+      }
+      #result {
+        width: 100%;
+        height: 60px;
+        margin-top: 10px;
+        display: none;
+      }
+      button {
+        cursor: pointer;
+        background: #0a66c2;
+        color: white;
+        border: none;
+        padding: 8px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="queryForm">
+      <div class="input-group">
+        <label>Job Title:</label>
+        <input
+          type="text"
+          id="jobTitle"
+          placeholder="e.g. Software Developer"
+          required
+        />
+      </div>
+
+      <div class="checkbox-group">
+        <label
+          ><input type="radio" name="jobType" value="fullTime" checked /> Full
+          Time</label
+        ><br />
+        <label
+          ><input type="radio" name="jobType" value="contract" />
+          Contract</label
+        ><br />
+        <label
+          ><input type="radio" name="jobType" value="internship" />
+          Internship</label
+        >
+      </div>
+
+      <button type="submit">Generate Query</button>
+    </form>
+
+    <textarea id="result" readonly></textarea>
+    <button id="copyBtn" type="button">Copy to Clipboard</button>
+    <p><small>Copy this into the LinkedIn search bar!</small></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
