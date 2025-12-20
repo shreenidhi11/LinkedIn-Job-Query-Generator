@@ -150,3 +150,9 @@ document.querySelectorAll('.site-btn').forEach(button => {
         window.open(url, '_blank');
     });
 });
+
+// Automatically update the copyright year
+const footer = document.querySelector('.sidebar-footer p');
+if (footer) {
+    footer.innerHTML = `&copy; ${new Date().getFullYear()} Job Search Dashboard. All rights reserved.`;
+}

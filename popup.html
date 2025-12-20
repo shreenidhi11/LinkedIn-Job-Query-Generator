@@ -2,10 +2,17 @@
 <html>
   <head>
     <style>
+      html,
+      body {
+        height: 100%; /* Important: sets the base height */
+        margin: 0;
+        padding: 0;
+      }
       body {
         /* Remove any fixed width like 'width: 300px' */
         width: 100%;
         min-width: 250px; /* Ensures it doesn't get too small */
+        min-height: 100vh;
         margin: 0;
         padding: 0;
         font-family: sans-serif;
@@ -22,17 +29,8 @@
         flex: 1; /* Takes up all available space to the left of the nav */
         display: flex;
         flex-direction: column;
-      }
-
-      /* This mimics the right-side icon bar in your screenshot */
-      .nav-sidebar {
-        width: 60px;
-        background-color: #fcfcfc;
-        border-left: 1px solid #eee;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding-top: 20px;
+        min-height: 100vh; /* Forces the container to be full height */
+        box-sizing: border-box; /* Prevents padding from adding to the height */
       }
 
       input[type="text"] {
@@ -85,10 +83,31 @@
         color: #f6f5ff;
         font-size: small;
       }
+      .sidebar-footer {
+        margin-top: auto; /* Pushes the footer to the bottom of the flex container */
+        padding-top: 20px;
+        text-align: center;
+      }
+
+      .sidebar-footer p {
+        font-size: 10px;
+        color: #888;
+        font-weight: 400; /* Makes it look less bold than the main content */
+      }
     </style>
   </head>
   <body>
     <div class="container">
+      <h1
+        style="
+          color: #2d256d;
+          margin-top: 0;
+          margin-bottom: 20px;
+          text-align: center;
+        "
+      >
+        Anytime JobHunt Sidebar
+      </h1>
       <form id="queryForm">
         <div class="input-group">
           <label>Job Title</label>
@@ -148,6 +167,10 @@
         </div>
         <!-- <button id="openAll" class="btn-secondary">Open All in New Tabs</button> -->
       </div>
+
+      <footer class="sidebar-footer">
+        <p>© 2025 Job Search Dashboard. All rights reserved.</p>
+      </footer>
     </div>
 
     <script src="popup.js"></script>
