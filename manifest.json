@@ -3,8 +3,17 @@
   "name": "LinkedIn Job Query Generator",
   "version": "1.0",
   "description": "Generate effective job search strings.",
-  "action": {
-    "default_popup": "popup.html"
+  "permissions": ["sidePanel", "tabs"],
+  "side_panel": {
+    "default_path": "popup.html"
   },
-  "permissions": ["activeTab"]
+  "action": {
+    "default_title": "Click to open sidebar"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+  "https://www.linkedin.com/*"
+]
 }

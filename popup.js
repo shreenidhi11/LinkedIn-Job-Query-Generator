@@ -19,6 +19,7 @@ document.getElementById('queryForm').addEventListener('submit', (e) => {
     } else {
         generatedQuery += '" AND ' + `${extraSearchString}`;
     }
+
     
 
 
