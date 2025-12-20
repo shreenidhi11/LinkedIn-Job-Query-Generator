@@ -20,9 +20,6 @@ document.getElementById('queryForm').addEventListener('submit', (e) => {
         generatedQuery += '" AND ' + `${extraSearchString}`;
     }
 
-    
-
-
 
     // 3. Display the result to the user
     const resultArea = document.getElementById('result');
@@ -37,11 +34,14 @@ document.getElementById('queryForm').addEventListener('submit', (e) => {
         navigator.clipboard.writeText(queryText).then(() => {
             // 1. Change the button appearance
             const originalText = btn.innerText;
+            const originalColor = btn.style.background;
             btn.innerText = "Copied!";
+            btn.style.background = "green";
 
             // 2. Set a timer to change it back after 2 seconds
             setTimeout(() => {
                 btn.innerText = originalText;
+                btn.style.background = originalColor;
             }, 2000);
         });
     });
