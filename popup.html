@@ -17,8 +17,8 @@
         padding: 0;
         font-family: sans-serif;
         display: flex;
-        background-color: #f6f5ff;
-        color: #090058;
+        background-color: #111725;
+        color: rgb(94, 186, 176);
         font-weight: 700;
         font-size: small;
       }
@@ -38,8 +38,9 @@
         box-sizing: border-box; /* Includes padding in width calculation */
         padding: 10px;
         margin: 10px 0;
-        border-radius: 12px;
+        border-radius: 10px;
         border: none;
+        background-color: #222d44;
       }
 
       #btnsubmit {
@@ -49,38 +50,29 @@
         margin: 10px 0;
         border-radius: 10px;
         border: none;
-        background-color: #2d256d;
-        color: #f6f5ff;
+        background-color: rgb(94, 186, 176);
         font-size: small;
       }
 
       #copyBtn {
         width: 100%; /* Make input fill the sidebar width */
-        box-sizing: border-box; /* Includes padding in width calculation */
+        /* box-sizing: border-box;  */
+        border: 1px solid rgb(94, 186, 176);
         padding: 10px;
         margin: 10px 0;
-        border-radius: 10px;
-        background-color: #2d256d;
-        color: #f6f5ff;
+        background-color: #111725;
+        color: rgb(94, 186, 176);
         font-size: small;
-      }
-
-      #linkGroup {
-        padding: 20px;
-        flex: 1; /* Takes up all available space to the left of the nav */
-        display: flex;
-        flex-direction: row;
-        background-color: antiquewhite;
+        border-radius: 10px;
       }
 
       .button-grid > button {
-        /* box-sizing: border-box;  */
+        border: 1px solid rgb(94, 186, 176);
         padding: 10px;
         margin: 10px 0;
         border-radius: 10px;
-        border: none;
-        background-color: #2d256d;
-        color: #f6f5ff;
+        background-color: #111725;
+        color: rgb(94, 186, 176);
         font-size: small;
       }
       .sidebar-footer {
@@ -94,23 +86,27 @@
         color: #888;
         font-weight: 400; /* Makes it look less bold than the main content */
       }
+
+      #result {
+        width: 100%; /* Make input fill the sidebar width */
+        box-sizing: border-box; /* Includes padding in width calculation */
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: none;
+        background-color: #222d44 !important;
+        color:rgb(190, 189, 189);
+      }
     </style>
   </head>
   <body>
     <div class="container">
-      <h1
-        style="
-          color: #2d256d;
-          margin-top: 0;
-          margin-bottom: 20px;
-          text-align: center;
-        "
-      >
-        Anytime JobHunt Sidebar
+      <h1 style="color: rgb(94, 186, 176); margin-top: 0; margin-bottom: 10px; font-weight: 700;">
+        JobHunt
       </h1>
       <form id="queryForm">
         <div class="input-group">
-          <label>Job Title</label>
+          <h3 id="job-title" style="color: rgb(190, 189, 189); font-weight: 100;">Job Title</h3>
           <input
             type="text"
             id="jobTitle"
@@ -118,7 +114,9 @@
             required
           />
         </div>
-
+      <h3 style="color: rgb(190, 189, 189); margin-top: 0; margin-bottom: 10px; font-weight: 100;">
+        Employment Type
+      </h3>
         <div class="checkbox-group">
           <label
             ><input type="radio" name="jobType" value="fullTime" checked /> Full
