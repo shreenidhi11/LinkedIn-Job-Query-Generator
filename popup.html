@@ -1,12 +1,42 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
       html,
       body {
         height: 100%; /* Important: sets the base height */
         margin: 0;
         padding: 0;
+        font-family: "Lexend", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 200;
+        font-style: normal;
       }
       body {
         /* Remove any fixed width like 'width: 300px' */
@@ -31,6 +61,7 @@
         flex-direction: column;
         min-height: 100vh; /* Forces the container to be full height */
         box-sizing: border-box; /* Prevents padding from adding to the height */
+        /* justify-items: center; */
       }
 
       input[type="text"] {
@@ -47,11 +78,17 @@
         width: 100%; /* Make input fill the sidebar width */
         /* box-sizing: border-box;  */
         padding: 10px;
-        margin: 10px 0;
+        /* margin: 10px 0; */
         border-radius: 10px;
         border: none;
         background-color: rgb(94, 186, 176);
         font-size: small;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        justify-content: center;
+        margin-bottom: 10px;
+        margin-top: 15px;
       }
 
       #copyBtn {
@@ -59,11 +96,18 @@
         /* box-sizing: border-box;  */
         border: 1px solid rgb(94, 186, 176);
         padding: 10px;
-        margin: 10px 0;
+        /* margin: 10px 0; */
         background-color: #111725;
         color: rgb(94, 186, 176);
         font-size: small;
         border-radius: 10px;
+
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        justify-content: center;
+        margin-bottom: 10px;
+        margin-top: 15px;
       }
 
       .button-grid > button {
@@ -95,18 +139,65 @@
         border-radius: 10px;
         border: none;
         background-color: #222d44 !important;
-        color:rgb(190, 189, 189);
+        color: rgb(190, 189, 189);
+      }
+
+      .checkbox-group {
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+
+      .input-group-title {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+      }
+
+      .container-heading {
+        display: flex;
+        align-items: center;
+        /* flex-direction: row; */
+        gap: 4px;
+        margin-bottom: 10px;
       }
     </style>
   </head>
   <body>
     <div class="container">
-      <h1 style="color: rgb(94, 186, 176); margin-top: 0; margin-bottom: 10px; font-weight: 700;">
-        JobHunt
-      </h1>
+      <div class="container-heading">
+        <span class="material-symbols-outlined"> business_center </span>
+        <h1
+          style="
+            color: rgb(94, 186, 176);
+            margin-top: 0;
+            margin-bottom: 0;
+            font-weight: 700;
+          "
+        >
+          JobHunt
+        </h1>
+      </div>
       <form id="queryForm">
         <div class="input-group">
-          <h3 id="job-title" style="color: rgb(190, 189, 189); font-weight: 100;">Job Title</h3>
+          <div class="input-group-title">
+            <span
+              class="material-symbols-outlined"
+              style="color: rgb(94, 186, 176)"
+            >
+              search
+            </span>
+            <h3
+              id="job-title"
+              style="
+                color: rgb(190, 189, 189);
+                margin-bottom: 10px;
+                margin-top: 0px;
+                font-weight: 100;
+              "
+            >
+              Job Title
+            </h3>
+          </div>
           <input
             type="text"
             id="jobTitle"
@@ -114,9 +205,16 @@
             required
           />
         </div>
-      <h3 style="color: rgb(190, 189, 189); margin-top: 0; margin-bottom: 10px; font-weight: 100;">
-        Employment Type
-      </h3>
+        <h3
+          style="
+            color: rgb(190, 189, 189);
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-weight: 100;
+          "
+        >
+          Employment Type
+        </h3>
         <div class="checkbox-group">
           <label
             ><input type="radio" name="jobType" value="fullTime" checked /> Full
@@ -132,7 +230,10 @@
           >
         </div>
 
-        <button id="btnsubmit" type="submit">Generate Query</button>
+        <button id="btnsubmit" type="submit">
+          <span class="material-symbols-outlined"> wand_stars </span>
+          <span>Generate Query</span>
+        </button>
       </form>
 
       <textarea
@@ -146,7 +247,10 @@
         readonly
       ></textarea>
 
-      <button id="copyBtn" type="button">Copy to Clipboard</button>
+      <button id="copyBtn" type="button">
+        <span>Copy to Clipboard</span>
+        <span class="material-symbols-outlined"> content_copy </span>
+      </button>
       <div id="resultsDashboard" style="display: none">
         <p>Search latest jobs (past 24h) on:</p>
         <div class="button-grid">
