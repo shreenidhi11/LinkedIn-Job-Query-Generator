@@ -101,7 +101,12 @@ document.getElementById('queryForm').addEventListener('submit', (e) => {
     resultArea.value = finalQuery;
 
     // Show the dashboard now that we have a query
-    document.getElementById('resultsDashboard').style.display = 'block';
+    document.getElementById('resultsDashboard').style.display = 'flex';
+    document.getElementById('resultsDashboard').style.flexDirection = 'column';
+    document.getElementById('resultsDashboard').style.alignItems = 'center';
+    document.getElementById('resultsDashboard').style.color = 'rgb(190, 189, 189)';
+        document.getElementById('resultsDashboard').style.fontWeight = '300';
+        // document.getElementById('resultsDashboard').style.display = 'block';
 });
 
 // 4. "Open All" Listener (Moved OUTSIDE submit)
@@ -124,8 +129,11 @@ document.getElementById('copyBtn').addEventListener('click', () => {
     navigator.clipboard.writeText(queryText).then(() => {
         const originalText = btn.innerText;
         const originalColor = btn.style.background;
+        // fix this issue tomorrow
+        // const iconText = 
         btn.innerText = "Copied!";
         btn.style.background = "green";
+
 
         setTimeout(() => {
             btn.innerText = originalText;
