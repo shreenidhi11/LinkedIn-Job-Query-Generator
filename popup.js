@@ -105,8 +105,8 @@ document.getElementById('queryForm').addEventListener('submit', (e) => {
     document.getElementById('resultsDashboard').style.flexDirection = 'column';
     document.getElementById('resultsDashboard').style.alignItems = 'center';
     document.getElementById('resultsDashboard').style.color = 'rgb(190, 189, 189)';
-        document.getElementById('resultsDashboard').style.fontWeight = '300';
-        // document.getElementById('resultsDashboard').style.display = 'block';
+    document.getElementById('resultsDashboard').style.fontWeight = '300';
+    // document.getElementById('resultsDashboard').style.display = 'block';
 });
 
 // 4. "Open All" Listener (Moved OUTSIDE submit)
@@ -127,16 +127,15 @@ document.getElementById('copyBtn').addEventListener('click', () => {
     if (!queryText) return;
 
     navigator.clipboard.writeText(queryText).then(() => {
-        const originalText = btn.innerText;
+        const originalHTML = btn.innerHTML;
         const originalColor = btn.style.background;
         // fix this issue tomorrow
         // const iconText = 
         btn.innerText = "Copied!";
-        btn.style.background = "green";
 
 
         setTimeout(() => {
-            btn.innerText = originalText;
+            btn.innerHTML = originalHTML;
             btn.style.background = originalColor;
         }, 2000);
     });
