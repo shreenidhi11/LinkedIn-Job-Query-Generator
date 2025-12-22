@@ -21,7 +21,10 @@ This project typically utilizes a standard web-extension technology stack:
 
     5. Pin: Once installed, click the puzzle piece icon in your toolbar and pin JobHunt for easy access.
 
-## Usage
+## Features
+    1. Improves Search Accuracy -  Builds complex Boolean queries that adhere to LinkedIn’s operator limits
+    2. Instant LinkedIn, Google, Glassdoor and Indeed Integration - With one click, users can go directly search results sorted by latest posts
+    3. Saves Time for Job Seekers - This helps users find the most relevant and recent job postings instantly
 
 ## Results
 <img width="379" height="898" alt="Image" src="https://github.com/user-attachments/assets/561b2b87-806c-453a-8704-66e9e781fa58" />
